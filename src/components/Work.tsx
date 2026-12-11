@@ -3,26 +3,26 @@ const initiatives = [
     label: 'Flagship programme',
     title: 'SEEIA Empower 1.0',
     body:
-      'A youth initiative designed to connect market-relevant digital and technical skills with structured mentorship and startup funding. It aims to mobilise diaspora networks and capital toward high-growth sectors: the digital economy, agritech, and green industries.',
-    note: 'Three-year targets (2026–2028): 1,500 youth trained · 15 startups funded (planning targets, not completed outcomes)',
-    status: 'In development',
+      'A youth initiative designed to connect market-relevant digital and technical skills with structured mentorship and startup funding. It aims to mobilise diaspora networks and capital toward high-growth sectors: the digital economy, agritech and green industries.',
+    note: 'Empower 1.0 cohort: 200 youths trained · 5 startups funded. Three-year targets (2026–2028): 1,500 youths trained · 15 startups funded.',
+    status: 'Preliminary phase',
     featured: true,
   },
   {
     label: 'Diaspora infrastructure',
     title: 'SEEIA Build',
     body:
-      'Designed to help diaspora members build property at home with confidence—connecting clients with vetted professionals, milestone-based supervision, and payments tied to verified stages of work.',
-    note: 'Phased introduction starting with foundation work and a controlled pilot.',
+      'Designed to help diaspora members build property at home with confidence—connecting clients with vetted professionals, milestone-based supervision and payments tied to verified stages of work.',
+    note: 'Phased introduction starting with foundation work and a controlled pilot. Threshold-based service fees start from 10% and are negotiable for larger projects.',
     status: 'Phased introduction',
   },
   {
     label: 'Skills & vocational',
-    title: 'Kékòóyè',
+    title: 'Kékòóyè Learning Partnership',
     body:
-      'Named from the phrase meaning “learning to assimilate”, Kékòóyè is an online platform for adults, focusing on flexible, bite-sized IT, vocational, and business skills taught by experienced practitioners.',
-    note: 'Course architecture and learning platform currently under development.',
-    status: 'Under development',
+      'Meaning “learning to assimilate”, Kékòóyè is an online learning platform for adults offering short, practical IT and vocational courses. SEEIA is collaborating with Kékòóyè so learners can build practical skills immediately while we develop SEEIA’s own curated adult curriculum.',
+    note: 'The Kékòóyè collaboration is being finalised; SEEIA’s own adult curriculum is at the planning stage.',
+    status: 'Finalising partnership',
   },
 ]
 

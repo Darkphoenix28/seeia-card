@@ -52,9 +52,11 @@ The production output will be generated into the `dist/` directory.
 
 ---
 
-## 3. Document Management & File Paths
+## 3. Document Management, Editorial Reader & File Paths
 
-The site provides direct access to the founder-approved milestone document in two formats without sign-in, tracking, or iframe dependencies:
+Clicking **"Read the full document"** opens the built-in stylized editorial web publication (`src/components/MilestonesReader.tsx`, routed via `#/milestones`) with sticky section navigation, KPI cards, milestone payment bars, and direct offline download buttons.
+
+The **Download PDF** and **Download original DOCX** actions serve the founder-approved milestone document in two formats without sign-in or tracking:
 
 | Asset | Public URL Path | Source File in Pack | Description |
 |---|---|---|---|

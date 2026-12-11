@@ -1,6 +1,10 @@
 import { SITE_CONFIG } from '../config'
 
-export default function Document() {
+interface DocumentProps {
+  onOpenReader: () => void
+}
+
+export default function Document({ onOpenReader }: DocumentProps) {
   return (
     <section
       id="document"
@@ -29,20 +33,18 @@ export default function Document() {
               <span className="document-meta-badge">Approved source</span>
               <p className="document-meta-title">SEEIA-Connect-Milestones.pdf</p>
               <p className="document-meta-details">
-                9 pages · Complete context &amp; roadmap
+                5 pages · Complete context &amp; roadmap
               </p>
             </div>
 
             <div className="document-actions">
-              <a
-                href={SITE_CONFIG.documents.pdf}
+              <button
+                type="button"
+                onClick={onOpenReader}
                 className="btn btn-primary"
-                target="_blank"
-                rel="noopener"
               >
                 Read the full document
-                <span className="sr-only"> (opens PDF in a new browser tab)</span>
-              </a>
+              </button>
               <div className="document-downloads">
                 <a
                   href={SITE_CONFIG.documents.pdf}
@@ -62,8 +64,8 @@ export default function Document() {
             </div>
 
             <p className="document-note">
-              No account, sign-in, or tracking required. Direct PDF link works across
-              mobile and desktop browsers with offline download fallback.
+              Read directly in our interactive web publication—no sign-in or PDF viewer required.
+              Download the PDF or original DOCX anytime for offline reading.
             </p>
           </div>
         </div>

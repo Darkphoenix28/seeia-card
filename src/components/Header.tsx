@@ -1,7 +1,11 @@
 import { useState, useEffect } from 'react'
 import { SITE_CONFIG } from '../config'
 
-export default function Header() {
+interface HeaderProps {
+  onOpenReader: () => void
+}
+
+export default function Header({ onOpenReader }: HeaderProps) {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
 
@@ -56,15 +60,13 @@ export default function Header() {
               {item.label}
             </a>
           ))}
-          <a
-            href={SITE_CONFIG.documents.pdf}
+          <button
+            type="button"
+            onClick={onOpenReader}
             className="nav-cta"
-            target="_blank"
-            rel="noopener noreferrer"
           >
             Read the full document
-            <span className="sr-only"> (opens PDF in a new tab)</span>
-          </a>
+          </button>
         </nav>
 
         {/* Mobile menu toggle */}
@@ -96,16 +98,17 @@ export default function Header() {
               {item.label}
             </a>
           ))}
-          <a
-            href={SITE_CONFIG.documents.pdf}
+          <button
+            type="button"
             className="nav-cta"
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={closeMenu}
+            onClick={() => {
+              closeMenu()
+              onOpenReader()
+            }}
             tabIndex={menuOpen ? 0 : -1}
           >
             Read the full document
-          </a>
+          </button>
         </nav>
       </div>
     </header>

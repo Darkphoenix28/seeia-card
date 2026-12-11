@@ -1,6 +1,8 @@
-import { SITE_CONFIG } from '../config'
+interface HeroProps {
+  onOpenReader: () => void
+}
 
-export default function Hero() {
+export default function Hero({ onOpenReader }: HeroProps) {
   return (
     <section className="hero" aria-labelledby="hero-heading">
       <div className="container hero-content">
@@ -16,15 +18,13 @@ export default function Hero() {
           across Africa.
         </p>
         <div className="hero-actions">
-          <a
-            href={SITE_CONFIG.documents.pdf}
+          <button
+            type="button"
+            onClick={onOpenReader}
             className="btn btn-primary"
-            target="_blank"
-            rel="noopener"
           >
             Read the full document
-            <span className="sr-only"> (PDF, opens in a new tab)</span>
-          </a>
+          </button>
           <a href="#work" className="btn btn-outline-light">
             Explore our work <span className="btn-arrow" aria-hidden="true">→</span>
           </a>
