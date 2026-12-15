@@ -7,9 +7,9 @@ interface MilestonesReaderProps {
 
 const TOC_ITEMS = [
   { id: 'who-we-are', num: '01', label: 'Who We Are' },
-  { id: 'empower', num: '02', label: 'SEEIA Empower 1.0' },
+  { id: 'seeia-build', num: '02', label: 'SEEIA Build' },
   { id: 'diaspora-services', num: '03', label: 'Working with the Diaspora' },
-  { id: 'seeia-build', num: '3.1', label: 'SEEIA Build', sub: true },
+  { id: 'empower', num: '3.1', label: 'SEEIA Empower 1.0', sub: true },
   { id: 'kekooye', num: '3.2', label: 'Kékòóyè Partnership', sub: true },
   { id: 'donor-dashboard', num: '3.3', label: 'Donor Dashboard', sub: true },
   { id: 'sdgs', num: '04', label: 'SDG Alignment' },
@@ -346,80 +346,115 @@ export default function MilestonesReader({ onBack }: MilestonesReaderProps) {
             </div>
           </section>
 
-          {/* SECTION 2 */}
-          <section id="empower" className="reader-section">
+          {/* SECTION 2: SEEIA BUILD */}
+          <section id="seeia-build" className="reader-section">
             <p className="section-label">Section 02</p>
-            <h2>Our Flagship Project: SEEIA Empower 1.0</h2>
+            <h2>SEEIA Build</h2>
+            <blockquote className="reader-quote">
+              Build back home with confidence, wherever you live.
+            </blockquote>
+            <p>
+              SEEIA Build is a supervised building service for anyone who wants to build in Nigeria,
+              especially Nigerians living abroad. It draws on SEEIA Workforce, our directory of
+              vetted professionals, artisans and service providers. You choose from a pool of
+              architects, engineers, quantity surveyors and builders. A SEEIA project manager
+              supervises the work, you follow progress in the SEEIA app, and payments are tied to
+              verified stages of work. SEEIA is the bridge between you and the professionals.
+            </p>
 
-            <div className="reader-two-grid">
-              <div className="reader-card">
-                <span className="reader-card-kicker">The challenge</span>
-                <p>
-                  African youth face high unemployment and underemployment, driven by a skills
-                  mismatch with market demand, limited access to startup capital, and weak links
-                  between talent, markets and investment. At the same time, the African diaspora is
-                  a significant but under-structured source of capital, expertise and networks.
-                </p>
-              </div>
-              <div className="reader-card">
-                <span className="reader-card-kicker">Our approach</span>
-                <p>
-                  If young people are equipped with market-relevant skills, connected to diaspora
-                  networks, supported with access to capital, and integrated into high-growth
-                  sectors such as the digital economy, agritech and green industries, they will move
-                  into sustainable employment and entrepreneurship—driving job creation and
-                  long-term economic growth.
-                </p>
-              </div>
-            </div>
+            <h4>Why it exists</h4>
+            <ul className="reader-bullets">
+              <li>Distance makes regular site visits impossible.</li>
+              <li>It is hard to know whether a builder is qualified and honest.</li>
+              <li>Large upfront payments carry little link to the work actually done.</li>
+              <li>Owners rarely see independent evidence of progress or quality.</li>
+            </ul>
 
-            <h3>Three pathways of change</h3>
-            <div className="reader-table-wrap">
-              <table className="reader-table">
-                <thead>
-                  <tr>
-                    <th>Pathway</th>
-                    <th>How it works</th>
-                    <th>Expected outcome</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {PATHWAYS.map((row) => (
-                    <tr key={row.pathway}>
-                      <td className="reader-td-strong">{row.pathway}</td>
-                      <td>{row.how}</td>
-                      <td>{row.outcome}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            <h4>How it works</h4>
+            <ol className="reader-steps">
+              {BUILD_STEPS.map((step, idx) => (
+                <li key={idx}>
+                  <span className="reader-step-num">{idx + 1}</span>
+                  <span>{step}</span>
+                </li>
+              ))}
+            </ol>
 
-            <h3>Targets: Empower 1.0 Cohort &amp; Three-Year Horizon (2026–2028)</h3>
-            <div className="reader-callout reader-callout--accent">
-              <p>
-                <strong>Empower 1.0 Cohort:</strong> Training <strong>200 youths</strong> across
-                Lagos &amp; Ibadan (Digital Entrepreneurship, Data &amp; Information Management,
-                Green Tech / Solar) and funding <strong>5 startups</strong> (₦2,000,000 seed support
-                each).
-              </p>
-            </div>
-
-            <div className="reader-kpi-grid">
-              {THREE_YEAR_TARGETS.map((t) => (
-                <div key={t.label} className="reader-kpi-card">
-                  <span className="reader-kpi-value">{t.metric}</span>
-                  <span className="reader-kpi-label">{t.label}</span>
+            <h4>How your money is protected</h4>
+            <p>
+              Payments follow verified progress. An illustrative milestone schedule looks like this
+              (exact figures are fixed per contract):
+            </p>
+            <div className="reader-schedule">
+              {MILESTONE_SCHEDULE.map((m) => (
+                <div key={m.stage} className="reader-schedule-row">
+                  <div className="reader-schedule-meta">
+                    <span>{m.stage}</span>
+                    <strong>{m.share}%</strong>
+                  </div>
+                  <div className="reader-schedule-track" aria-hidden="true">
+                    <div className="reader-schedule-fill" style={{ width: `${m.share * 3}%` }} />
+                  </div>
                 </div>
               ))}
             </div>
-
-            <p className="reader-muted-note">
-              <strong>How it connects to the services below:</strong> The services in the next
-              section are the tools that carry this work forward—structured mentorship, skills
-              learning, transparent tracking for donors, and trusted professionals for diaspora
-              projects.
+            <p>
+              The long-term aim is to hold funds in escrow with a licensed partner so a neutral third
+              party releases funds only when agreed conditions are met. SEEIA itself does not hold
+              client funds. During the pilot, owners pay professionals directly after the project
+              manager verifies each stage.
             </p>
+
+            <h4>The professionals you can choose from</h4>
+            <ul className="reader-bullets">
+              <li>
+                Professional registration confirmed with the relevant regulatory body (ARCON for
+                architects, COREN for engineers, QSRBN for quantity surveyors, CORBON for builders).
+              </li>
+              <li>Verified identity and business registration.</li>
+              <li>A portfolio of completed work and client references.</li>
+              <li>
+                A signed SEEIA code of conduct covering quality, honesty, safety and fair dealing.
+              </li>
+              <li>
+                Ongoing performance review—professionals who fall below standard are suspended or
+                removed.
+              </li>
+            </ul>
+
+            <div className="reader-callout">
+              <strong>Professional directory:</strong> Vetted directory launching with the SEEIA
+              Build pilot. Professionals are listed only after verification and consent.
+            </div>
+
+            <h4>Fees and transparency</h4>
+            <p>
+              SEEIA charges a threshold-based service fee starting from <strong>10%</strong> of the
+              contract sum, with negotiable rates for larger projects. It is shown clearly before
+              you sign and deducted at each milestone, so nothing is added later. The income funds
+              supervision, the platform, and training for the professionals in the network.
+            </p>
+
+            <h4>What SEEIA Build does and does not do</h4>
+            <ul className="reader-bullets">
+              <li>
+                SEEIA supervises and verifies. The professionals you choose carry out the work under
+                your contract.
+              </li>
+              <li>
+                SEEIA begins once you have land. Verify title and ownership through an independent
+                lawyer and the land registry before committing funds.
+              </li>
+              <li>
+                You and your professionals remain responsible for building permits and approvals. The
+                project manager tracks them.
+              </li>
+              <li>No change to scope or cost happens without your written approval.</li>
+              <li>
+                If a dispute arises, the project manager reviews first, then mediation. Only the
+                disputed amount is held.
+              </li>
+            </ul>
           </section>
 
           {/* SECTION 3 */}
@@ -427,125 +462,86 @@ export default function MilestonesReader({ onBack }: MilestonesReaderProps) {
             <p className="section-label">Section 03</p>
             <h2>How SEEIA Works with the Diaspora</h2>
             <p className="reader-lead">
-              Alongside SEEIA Empower 1.0, SEEIA is developing services that let Africans at home
-              and abroad build, learn and give with confidence and transparency.
+              Alongside SEEIA Build, SEEIA is developing programmes and services that let Africans
+              at home and abroad empower youth, learn and give with confidence and transparency.
             </p>
 
-            {/* 3.1 SEEIA BUILD */}
-            <div id="seeia-build" className="reader-subsection">
+            {/* 3.1 SEEIA EMPOWER 1.0 */}
+            <div id="empower" className="reader-subsection">
               <div className="reader-subsection-head">
                 <span className="reader-sub-num">3.1</span>
-                <h3>SEEIA Build</h3>
-                <span className="status-badge">Phased introduction</span>
+                <h3>Our Youth Development Flagship Project: SEEIA Empower 1.0</h3>
+                <span className="status-badge">Preliminary phase</span>
               </div>
-              <blockquote className="reader-quote">
-                Build back home with confidence, wherever you live.
-              </blockquote>
-              <p>
-                SEEIA Build is a supervised building service for anyone who wants to build in
-                Nigeria, especially Nigerians living abroad. It draws on SEEIA Workforce, our
-                directory of vetted professionals, artisans and service providers. You choose from a
-                pool of architects, engineers, quantity surveyors and builders. A SEEIA project
-                manager supervises the work, you follow progress in the SEEIA app, and payments are
-                tied to verified stages of work. SEEIA is the bridge between you and the
-                professionals.
-              </p>
 
-              <h4>Why it exists</h4>
-              <ul className="reader-bullets">
-                <li>Distance makes regular site visits impossible.</li>
-                <li>It is hard to know whether a builder is qualified and honest.</li>
-                <li>Large upfront payments carry little link to the work actually done.</li>
-                <li>Owners rarely see independent evidence of progress or quality.</li>
-              </ul>
+              <div className="reader-two-grid">
+                <div className="reader-card">
+                  <span className="reader-card-kicker">The challenge</span>
+                  <p>
+                    African youth face high unemployment and underemployment, driven by a skills
+                    mismatch with market demand, limited access to startup capital, and weak links
+                    between talent, markets and investment. At the same time, the African diaspora
+                    is a significant but under-structured source of capital, expertise and networks.
+                  </p>
+                </div>
+                <div className="reader-card">
+                  <span className="reader-card-kicker">Our approach</span>
+                  <p>
+                    If young people are equipped with market-relevant skills, connected to diaspora
+                    networks, supported with access to capital, and integrated into high-growth
+                    sectors such as the digital economy, agritech and green industries, they will
+                    move into sustainable employment and entrepreneurship—driving job creation and
+                    long-term economic growth.
+                  </p>
+                </div>
+              </div>
 
-              <h4>How it works</h4>
-              <ol className="reader-steps">
-                {BUILD_STEPS.map((step, idx) => (
-                  <li key={idx}>
-                    <span className="reader-step-num">{idx + 1}</span>
-                    <span>{step}</span>
-                  </li>
-                ))}
-              </ol>
+              <h4>Three pathways of change</h4>
+              <div className="reader-table-wrap">
+                <table className="reader-table">
+                  <thead>
+                    <tr>
+                      <th>Pathway</th>
+                      <th>How it works</th>
+                      <th>Expected outcome</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {PATHWAYS.map((row) => (
+                      <tr key={row.pathway}>
+                        <td className="reader-td-strong">{row.pathway}</td>
+                        <td>{row.how}</td>
+                        <td>{row.outcome}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
 
-              <h4>How your money is protected</h4>
-              <p>
-                Payments follow verified progress. An illustrative milestone schedule looks like
-                this (exact figures are fixed per contract):
-              </p>
-              <div className="reader-schedule">
-                {MILESTONE_SCHEDULE.map((m) => (
-                  <div key={m.stage} className="reader-schedule-row">
-                    <div className="reader-schedule-meta">
-                      <span>{m.stage}</span>
-                      <strong>{m.share}%</strong>
-                    </div>
-                    <div className="reader-schedule-track" aria-hidden="true">
-                      <div className="reader-schedule-fill" style={{ width: `${m.share * 3}%` }} />
-                    </div>
+              <h4>Targets: Empower 1.0 Cohort &amp; Three-Year Horizon (2026–2028)</h4>
+              <div className="reader-callout reader-callout--accent">
+                <p>
+                  <strong>Empower 1.0 Cohort:</strong> Training <strong>200 youths</strong> across
+                  Lagos &amp; Ibadan (Digital Entrepreneurship, Data &amp; Information Management,
+                  Green Tech / Solar) and funding <strong>5 startups</strong> (₦2,000,000 seed
+                  support each).
+                </p>
+              </div>
+
+              <div className="reader-kpi-grid">
+                {THREE_YEAR_TARGETS.map((t) => (
+                  <div key={t.label} className="reader-kpi-card">
+                    <span className="reader-kpi-value">{t.metric}</span>
+                    <span className="reader-kpi-label">{t.label}</span>
                   </div>
                 ))}
               </div>
-              <p>
-                The long-term aim is to hold funds in escrow with a licensed partner so a neutral
-                third party releases funds only when agreed conditions are met. SEEIA itself does
-                not hold client funds. During the pilot, owners pay professionals directly after the
-                project manager verifies each stage.
+
+              <p className="reader-muted-note">
+                <strong>How it connects to the services below:</strong> The services below carry
+                this work forward—skills learning, structured mentorship, and transparent tracking
+                for donors.
               </p>
-
-              <h4>The professionals you can choose from</h4>
-              <ul className="reader-bullets">
-                <li>
-                  Professional registration confirmed with the relevant regulatory body (ARCON for
-                  architects, COREN for engineers, QSRBN for quantity surveyors, CORBON for
-                  builders).
-                </li>
-                <li>Verified identity and business registration.</li>
-                <li>A portfolio of completed work and client references.</li>
-                <li>
-                  A signed SEEIA code of conduct covering quality, honesty, safety and fair dealing.
-                </li>
-                <li>
-                  Ongoing performance review—professionals who fall below standard are suspended or
-                  removed.
-                </li>
-              </ul>
-
-              <div className="reader-callout">
-                <strong>Professional directory:</strong> Vetted directory launching with the SEEIA
-                Build pilot. Professionals are listed only after verification and consent.
-              </div>
-
-              <h4>Fees and transparency</h4>
-              <p>
-                SEEIA charges a threshold-based service fee starting from <strong>10%</strong> of
-                the contract sum, with negotiable rates for larger projects. It is shown clearly
-                before you sign and deducted at each milestone, so nothing is added later. The
-                income funds supervision, the platform, and training for the professionals in the
-                network.
-              </p>
-
-              <h4>What SEEIA Build does and does not do</h4>
-              <ul className="reader-bullets">
-                <li>
-                  SEEIA supervises and verifies. The professionals you choose carry out the work
-                  under your contract.
-                </li>
-                <li>
-                  SEEIA begins once you have land. Verify title and ownership through an independent
-                  lawyer and the land registry before committing funds.
-                </li>
-                <li>
-                  You and your professionals remain responsible for building permits and approvals.
-                  The project manager tracks them.
-                </li>
-                <li>No change to scope or cost happens without your written approval.</li>
-                <li>
-                  If a dispute arises, the project manager reviews first, then mediation. Only the
-                  disputed amount is held.
-                </li>
-              </ul>
             </div>
 
             {/* 3.2 KÉKÒÓYÈ */}

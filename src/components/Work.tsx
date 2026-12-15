@@ -1,20 +1,20 @@
 const initiatives = [
   {
-    label: 'Flagship programme',
-    title: 'SEEIA Empower 1.0',
-    body:
-      'A youth initiative designed to connect market-relevant digital and technical skills with structured mentorship and startup funding. It aims to mobilise diaspora networks and capital toward high-growth sectors: the digital economy, agritech and green industries.',
-    note: 'Empower 1.0 cohort: 200 youths trained · 5 startups funded. Three-year targets (2026–2028): 1,500 youths trained · 15 startups funded.',
-    status: 'Preliminary phase',
-    featured: true,
-  },
-  {
     label: 'Diaspora infrastructure',
     title: 'SEEIA Build',
     body:
       'Designed to help diaspora members build property at home with confidence—connecting clients with vetted professionals, milestone-based supervision and payments tied to verified stages of work.',
     note: 'Phased introduction starting with foundation work and a controlled pilot. Threshold-based service fees start from 10% and are negotiable for larger projects.',
     status: 'Phased introduction',
+    featured: true,
+  },
+  {
+    label: 'Youth development flagship programme',
+    title: 'SEEIA Empower 1.0',
+    body:
+      'A youth initiative designed to connect market-relevant digital and technical skills with structured mentorship and startup funding. It aims to mobilise diaspora networks and capital toward high-growth sectors: the digital economy, agritech and green industries.',
+    note: 'Empower 1.0 cohort: 200 youths trained · 5 startups funded. Three-year targets (2026–2028): 1,500 youths trained · 15 startups funded.',
+    status: 'Preliminary phase',
   },
   {
     label: 'Skills & vocational',
